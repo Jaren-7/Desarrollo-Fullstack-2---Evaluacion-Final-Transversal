@@ -1,0 +1,11 @@
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "rootDir": "./src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "old/app.config.server.ts", "old/server.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

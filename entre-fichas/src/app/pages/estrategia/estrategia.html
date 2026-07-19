@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 my-4 titulo-categoria">
+      <button onclick="history.back()" class="btn btn-primary mb-3"><< Volver</button>
+
+      <h2 class="titulo-seccion">Estrategia</h2>
+    </div>
+
+    <!-- Juegos -->
+    <div *ngFor="let juego of juegos" class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="card h-100">
+        <img [src]="juego.imagen" class="card-img-top img-fluid" [alt]="juego.nombre" />
+
+        <div class="card-body">
+          <h4 class="card-title">{{ juego.nombre }}</h4>
+          <h6 class="card-subtitle mb-2">{{ juego.jugadores }}</h6>
+
+          <p class="card-text body-juego">
+            {{ juego.descripcion }}
+          </p>
+
+          <span *ngIf="!juego.precioOferta" class="precio-normal">Precio: {{ juego.precio }}</span>
+
+          <ng-container *ngIf="juego.precioOferta">
+            <span class="precio-juego">Precio: {{ juego.precio }}</span>
+            <span class="precio-descuento">Precio: {{ juego.precioOferta }}</span>
+          </ng-container>
+
+          <div class="d-grid gap-2">
+            <a class="btn btn-primary btn-lg my-3" [href]="juego.urlCompra" target="_blank">
+              Comprar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1358 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>entre-fichas documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">entre-fichas documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  FormPedido</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/pages/pedidos/form-pedido/form-pedido.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>FORM-PEDIDOS.TS</p>
+<p>form pedidos es el formulario que manipula la logica para ejecutar las funciones de crear y actualizar
+mediante el formulario, el formulario se reutiliza tanto para el modo crear y actualizar, mientras que
+si el cliente ingresa el nombre de cliente queda directamente con su nombre y no puede ser modificado, pero
+el administrador puede generar un pedido a nombrede cualquier otro cliente.</p>
+<p>Este formulario consume datos de la api mediante el service de ventas, ademas realizar el calculo automatico
+del precio total del articulo que se esta solictando, mediante las funciones internas: cargarPrecioTotal() y
+actualizarTotal()</p>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-form-pedido</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./form-pedido.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./form-pedido.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clientes" >clientes</a>
+                            </li>
+                            <li>
+                                <a href="#esAdministrador" >esAdministrador</a>
+                            </li>
+                            <li>
+                                <a href="#idPedido" >idPedido</a>
+                            </li>
+                            <li>
+                                <a href="#modoEdicion" >modoEdicion</a>
+                            </li>
+                            <li>
+                                <a href="#pedidoForm" >pedidoForm</a>
+                            </li>
+                            <li>
+                                <a href="#precioTotal" >precioTotal</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#actualizarTotal" >actualizarTotal</a>
+                            </li>
+                            <li>
+                                <a href="#calcularPrecioTotal" >calcularPrecioTotal</a>
+                            </li>
+                            <li>
+                                <a href="#cargarUsuario" >cargarUsuario</a>
+                            </li>
+                            <li>
+                                <a href="#cargarVenta" >cargarVenta</a>
+                            </li>
+                            <li>
+                                <a href="#crearFormulario" >crearFormulario</a>
+                            </li>
+                            <li>
+                                <a href="#detectarModo" >detectarModo</a>
+                            </li>
+                            <li>
+                                <a href="#guardarPedido" >guardarPedido</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#volver" >volver</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: <a href="https://angular.io/api/forms/FormBuilder" target="_blank">FormBuilder</a>, router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>, route: <a href="https://angular.io/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, ventasService: <a href="../injectables/VentasService.html" target="_self">VentasService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:42</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>ventasService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/VentasService.html" target="_self" >VentasService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarTotal"></a>
+                    <span class="name">
+                        <span ><b>actualizarTotal</b></span>
+                        <a href="#actualizarTotal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarTotal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="calcularPrecioTotal"></a>
+                    <span class="name">
+                        <span ><b>calcularPrecioTotal</b></span>
+                        <a href="#calcularPrecioTotal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>calcularPrecioTotal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarUsuario"></a>
+                    <span class="name">
+                        <span ><b>cargarUsuario</b></span>
+                        <a href="#cargarUsuario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarUsuario()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarVenta"></a>
+                    <span class="name">
+                        <span ><b>cargarVenta</b></span>
+                        <a href="#cargarVenta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarVenta(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="crearFormulario"></a>
+                    <span class="name">
+                        <span ><b>crearFormulario</b></span>
+                        <a href="#crearFormulario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>crearFormulario()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detectarModo"></a>
+                    <span class="name">
+                        <span ><b>detectarModo</b></span>
+                        <a href="#detectarModo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>detectarModo()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="92"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardarPedido"></a>
+                    <span class="name">
+                        <span ><b>guardarPedido</b></span>
+                        <a href="#guardarPedido"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>guardarPedido()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="volver"></a>
+                    <span class="name">
+                        <span ><b>volver</b></span>
+                        <a href="#volver"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>volver()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="178"
+                                    class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:178</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clientes"></a>
+                    <span class="name">
+                        <span ><b>clientes</b></span>
+                        <a href="#clientes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="esAdministrador"></a>
+                    <span class="name">
+                        <span ><b>esAdministrador</b></span>
+                        <a href="#esAdministrador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="idPedido"></a>
+                    <span class="name">
+                        <span ><b>idPedido</b></span>
+                        <a href="#idPedido"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modoEdicion"></a>
+                    <span class="name">
+                        <span ><b>modoEdicion</b></span>
+                        <a href="#modoEdicion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pedidoForm"></a>
+                    <span class="name">
+                        <span ><b>pedidoForm</b></span>
+                        <a href="#pedidoForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="precioTotal"></a>
+                    <span class="name">
+                        <span ><b>precioTotal</b></span>
+                        <a href="#precioTotal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/pages/pedidos/form-pedido/form-pedido.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import {
+  FormGroup,
+  FormsModule,
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from &#x27;@angular/forms&#x27;;
+import { Router, ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { VentasService } from &#x27;../../../services/ventas/ventasService&#x27;;
+
+/**
+ *
+ * FORM-PEDIDOS.TS
+ *
+ * form pedidos es el formulario que manipula la logica para ejecutar las funciones de crear y actualizar
+ * mediante el formulario, el formulario se reutiliza tanto para el modo crear y actualizar, mientras que
+ * si el cliente ingresa el nombre de cliente queda directamente con su nombre y no puede ser modificado, pero
+ * el administrador puede generar un pedido a nombrede cualquier otro cliente.
+ *
+ * Este formulario consume datos de la api mediante el service de ventas, ademas realizar el calculo automatico
+ * del precio total del articulo que se esta solictando, mediante las funciones internas: cargarPrecioTotal() y
+ * actualizarTotal()
+ *
+ */
+
+@Component({
+  selector: &#x27;app-form-pedido&#x27;,
+  standalone: true,
+  imports: [ReactiveFormsModule, FormsModule, CommonModule],
+  templateUrl: &#x27;./form-pedido.html&#x27;,
+  styleUrl: &#x27;./form-pedido.css&#x27;,
+})
+export class FormPedido {
+  pedidoForm!: FormGroup;
+
+  modoEdicion &#x3D; false;
+  idPedido &#x3D; &#x27;&#x27;;
+  precioTotal &#x3D; 0;
+  esAdministrador &#x3D; false;
+  clientes: string[] &#x3D; [];
+
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private route: ActivatedRoute,
+    private ventasService: VentasService,
+  ) {}
+
+  ngOnInit(): void {
+    this.crearFormulario();
+    this.detectarModo();
+    this.cargarUsuario();
+    this.calcularPrecioTotal();
+  }
+
+  crearFormulario(): void {
+    this.pedidoForm &#x3D; this.fb.group({
+      titulo: [&#x27;&#x27;, Validators.required],
+      categoria: [&#x27;&#x27;, Validators.required],
+      cantidad: [1, [Validators.required, Validators.min(1)]],
+      precio: [0, [Validators.required, Validators.min(1)]],
+      cliente: [&#x27;&#x27;, Validators.required],
+      fechaContabilizacion: [new Date().toISOString().split(&#x27;T&#x27;)[0], Validators.required],
+      tipoVenta: [&#x27;venta&#x27;, Validators.required],
+    });
+  }
+
+  cargarVenta(id: string): void {
+    this.ventasService.getVentaById(id).subscribe({
+      next: (venta) &#x3D;&gt; {
+        this.pedidoForm.patchValue({
+          titulo: venta.titulo,
+          categoria: venta.categoria,
+          cantidad: venta.cantidad,
+          precio: venta.precio,
+          cliente: venta.cliente,
+          fechaContabilizacion: venta.fechaContabilizacion,
+          tipoVenta: venta.tipoVenta,
+        });
+        this.precioTotal &#x3D; venta.precioTotal;
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(&#x27;Error al cargar la venta:&#x27;, error);
+        alert(&#x27;Error al cargar la venta&#x27;);
+        this.router.navigate([&#x27;/pedidos&#x27;]);
+      },
+    });
+  }
+
+  detectarModo(): void {
+    const id &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
+
+    if (id) {
+      this.modoEdicion &#x3D; true;
+      this.idPedido &#x3D; id;
+      this.cargarVenta(this.idPedido);
+    }
+  }
+
+  cargarUsuario(): void {
+    const sesion &#x3D; JSON.parse(localStorage.getItem(&#x27;sesionActiva&#x27;) || &#x27;{}&#x27;);
+
+    if (!sesion) return;
+
+    this.esAdministrador &#x3D; sesion.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;;
+
+    if (!this.esAdministrador) {
+      this.pedidoForm.patchValue({
+        cliente: sesion.nombre,
+      });
+    } else {
+      this.clientes &#x3D; [];
+    }
+  }
+
+  calcularPrecioTotal(): void {
+    this.pedidoForm.get(&#x27;cantidad&#x27;)?.valueChanges.subscribe(() &#x3D;&gt; {
+      this.actualizarTotal();
+    });
+
+    this.pedidoForm.get(&#x27;precio&#x27;)?.valueChanges.subscribe(() &#x3D;&gt; {
+      this.actualizarTotal();
+    });
+  }
+
+  actualizarTotal(): void {
+    const cantidad &#x3D; this.pedidoForm.get(&#x27;cantidad&#x27;)?.value || 0;
+    const precio &#x3D; Number(this.pedidoForm.get(&#x27;precio&#x27;)?.value) || 0;
+
+    this.precioTotal &#x3D; cantidad * precio;
+  }
+
+  guardarPedido(): void {
+    if (this.pedidoForm.invalid) {
+      this.pedidoForm.markAllAsTouched();
+      return;
+    }
+
+    const pedido &#x3D; {
+      ...this.pedidoForm.value,
+
+      precioTotal: this.precioTotal,
+    };
+
+    if (this.modoEdicion) {
+      const pedido &#x3D; {
+        ...this.pedidoForm.getRawValue(),
+        id: this.idPedido,
+        precioTotal: this.precioTotal,
+      };
+
+      this.ventasService.updateVenta(this.idPedido, pedido).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&#x27;Pedido actualizado correctamente&#x27;);
+          this.router.navigate([&#x27;/pedidos&#x27;]);
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(&#x27;Error al actualizar el pedido:&#x27;, error);
+          alert(&#x27;Error al actualizar el pedido&#x27;);
+        },
+      });
+    } else {
+      this.ventasService.createVenta(pedido).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&#x27;Pedido creado correctamente&#x27;);
+          this.router.navigate([&#x27;/pedidos&#x27;]);
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(&#x27;Error al crear el pedido:&#x27;, error);
+          alert(&#x27;Error al crear el pedido&#x27;);
+        },
+      });
+    }
+  }
+
+  volver(): void {
+    this.router.navigate([&#x27;/pedidos&#x27;]);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container mt-4&quot;&gt;
+  &lt;div class&#x3D;&quot;card shadow&quot;&gt;
+    &lt;div class&#x3D;&quot;card-header bg-primary text-white&quot;&gt;
+      &lt;h3 class&#x3D;&quot;titulo-seccion mb-0&quot;&gt;
+        {{ modoEdicion ? &#x27;Editar Pedido&#x27; : &#x27;Nuevo Pedido&#x27; }}
+      &lt;/h3&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;card-body&quot;&gt;
+      &lt;form [formGroup]&#x3D;&quot;pedidoForm&quot; (ngSubmit)&#x3D;&quot;guardarPedido()&quot;&gt;
+        &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;Título del Juego&lt;/label&gt;
+
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;titulo&quot; /&gt;
+
+          &lt;small
+            class&#x3D;&quot;text-danger&quot;
+            *ngIf&#x3D;&quot;pedidoForm.get(&#x27;titulo&#x27;)?.invalid &amp;&amp; pedidoForm.get(&#x27;titulo&#x27;)?.touched&quot;
+          &gt;
+            Debe ingresar el nombre del juego.
+          &lt;/small&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;Categoría&lt;/label&gt;
+
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;categoria&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-md-4 mb-3&quot;&gt;
+            &lt;label class&#x3D;&quot;form-label&quot;&gt; Cantidad &lt;/label&gt;
+
+            &lt;input type&#x3D;&quot;number&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;cantidad&quot; /&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;col-md-4 mb-3&quot;&gt;
+            &lt;label class&#x3D;&quot;form-label&quot;&gt; Precio Unitario &lt;/label&gt;
+
+            &lt;input type&#x3D;&quot;number&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;precio&quot; /&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;col-md-4 mb-3&quot;&gt;
+            &lt;label class&#x3D;&quot;form-label&quot;&gt; Precio Total &lt;/label&gt;
+
+            &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; [value]&#x3D;&quot;precioTotal&quot; readonly /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt; Cliente &lt;/label&gt;
+
+          &lt;input
+            type&#x3D;&quot;text&quot;
+            class&#x3D;&quot;form-control&quot;
+            formControlName&#x3D;&quot;cliente&quot;
+            [readonly]&#x3D;&quot;!esAdministrador&quot;
+          /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt; Fecha &lt;/label&gt;
+
+          &lt;input type&#x3D;&quot;date&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;fechaContabilizacion&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mb-4&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label d-block&quot;&gt; Tipo de Venta &lt;/label&gt;
+
+          &lt;div class&#x3D;&quot;form-check form-check-inline&quot;&gt;
+            &lt;input
+              class&#x3D;&quot;form-check-input&quot;
+              type&#x3D;&quot;radio&quot;
+              value&#x3D;&quot;venta&quot;
+              formControlName&#x3D;&quot;tipoVenta&quot;
+            /&gt;
+
+            &lt;label class&#x3D;&quot;form-check-label&quot;&gt; Venta &lt;/label&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;form-check form-check-inline&quot;&gt;
+            &lt;input
+              class&#x3D;&quot;form-check-input&quot;
+              type&#x3D;&quot;radio&quot;
+              value&#x3D;&quot;preventa&quot;
+              formControlName&#x3D;&quot;tipoVenta&quot;
+            /&gt;
+
+            &lt;label class&#x3D;&quot;form-check-label&quot;&gt; Preventa &lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;d-flex justify-content-end gap-2&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-secondary&quot; (click)&#x3D;&quot;volver()&quot;&gt;Cancelar&lt;/button&gt;
+
+          &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-success&quot;&gt;
+            {{ modoEdicion ? &#x27;Actualizar Pedido&#x27; : &#x27;Guardar Pedido&#x27; }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="container mt-4">  <div class="card shadow">    <div class="card-header bg-primary text-white">      <h3 class="titulo-seccion mb-0">        {{ modoEdicion ? \'Editar Pedido\' : \'Nuevo Pedido\' }}      </h3>    </div>    <div class="card-body">      <form [formGroup]="pedidoForm" (ngSubmit)="guardarPedido()">        <div class="mb-3">          <label class="form-label">Título del Juego</label>          <input type="text" class="form-control" formControlName="titulo" />          <small            class="text-danger"            *ngIf="pedidoForm.get(\'titulo\')?.invalid && pedidoForm.get(\'titulo\')?.touched"          >            Debe ingresar el nombre del juego.          </small>        </div>        <div class="mb-3">          <label class="form-label">Categoría</label>          <input type="text" class="form-control" formControlName="categoria" />        </div>        <div class="row">          <div class="col-md-4 mb-3">            <label class="form-label"> Cantidad </label>            <input type="number" class="form-control" formControlName="cantidad" />          </div>          <div class="col-md-4 mb-3">            <label class="form-label"> Precio Unitario </label>            <input type="number" class="form-control" formControlName="precio" />          </div>          <div class="col-md-4 mb-3">            <label class="form-label"> Precio Total </label>            <input type="text" class="form-control" [value]="precioTotal" readonly />          </div>        </div>        <div class="mb-3">          <label class="form-label"> Cliente </label>          <input            type="text"            class="form-control"            formControlName="cliente"            [readonly]="!esAdministrador"          />        </div>        <div class="mb-3">          <label class="form-label"> Fecha </label>          <input type="date" class="form-control" formControlName="fechaContabilizacion" />        </div>        <div class="mb-4">          <label class="form-label d-block"> Tipo de Venta </label>          <div class="form-check form-check-inline">            <input              class="form-check-input"              type="radio"              value="venta"              formControlName="tipoVenta"            />            <label class="form-check-label"> Venta </label>          </div>          <div class="form-check form-check-inline">            <input              class="form-check-input"              type="radio"              value="preventa"              formControlName="tipoVenta"            />            <label class="form-check-label"> Preventa </label>          </div>        </div>        <div class="d-flex justify-content-end gap-2">          <button type="button" class="btn btn-secondary" (click)="volver()">Cancelar</button>          <button type="submit" class="btn btn-success">            {{ modoEdicion ? \'Actualizar Pedido\' : \'Guardar Pedido\' }}          </button>        </div>      </form>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Captura', 'selector': 'app-captura'},{'name': 'Carreras', 'selector': 'app-carreras'},{'name': 'Comercio', 'selector': 'app-comercio'},{'name': 'DashboardVentas', 'selector': 'app-dashboard-ventas'},{'name': 'Estrategia', 'selector': 'app-estrategia'},{'name': 'FormPedido', 'selector': 'app-form-pedido'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'Login', 'selector': 'app-login'},{'name': 'ModificarPerfil', 'selector': 'app-modificar-perfil'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'Pedidos', 'selector': 'app-pedidos'},{'name': 'RankingJuegos', 'selector': 'app-ranking-juegos'},{'name': 'Recuperar', 'selector': 'app-recuperar'},{'name': 'Registro', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'Usuarios', 'selector': 'app-usuarios'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'FormPedido'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'FormPedido.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

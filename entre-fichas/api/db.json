@@ -1,0 +1,229 @@
+{
+  "ventas": [
+    {
+      "titulo": "Reversi (Othello)",
+      "categoria": "Captura y Bloqueo",
+      "cantidad": 1,
+      "precio": 13990,
+      "cliente": "Juan Perez Miranda",
+      "fechaContabilizacion": "2026-07-04",
+      "tipoVenta": "venta",
+      "id": "1",
+      "precioTotal": 13990
+    },
+    {
+      "id": "2",
+      "titulo": "Tablero Ajedrez",
+      "categoria": "Estrategia",
+      "cantidad": 2,
+      "precio": 14970,
+      "precioTotal": 29940,
+      "cliente": "Sebastian Flores",
+      "fechaContabilizacion": "2026-07-03",
+      "tipoVenta": "venta"
+    },
+    {
+      "id": "3",
+      "titulo": "Damas Clasicas",
+      "categoria": "Estrategia",
+      "cantidad": 1,
+      "precio": 14970,
+      "precioTotal": 14970,
+      "cliente": "Andres Lobos",
+      "fechaContabilizacion": "2026-06-10",
+      "tipoVenta": "venta"
+    },
+    {
+      "id": "4",
+      "titulo": "Ludo Magnetico",
+      "categoria": "Carreras y Azar",
+      "cantidad": 5,
+      "precio": 3990,
+      "precioTotal": 19950,
+      "cliente": "Eduardo Aguirre",
+      "fechaContabilizacion": "2026-06-20",
+      "tipoVenta": "venta"
+    },
+    {
+      "id": "5",
+      "titulo": "Monopoly Clasico",
+      "categoria": "Comercio y Negociacion",
+      "cantidad": 3,
+      "precio": 16990,
+      "precioTotal": 50970,
+      "cliente": "David Inostroza",
+      "fechaContabilizacion": "2026-06-15",
+      "tipoVenta": "venta"
+    },
+    {
+      "id": "6",
+      "titulo": "Reversi (Othello)",
+      "categoria": "Captura",
+      "cantidad": 1,
+      "precio": 13990,
+      "precioTotal": 13990,
+      "cliente": "Juan Perez",
+      "fechaContabilizacion": "2026-07-04",
+      "tipoVenta": "preventa"
+    },
+    {
+      "id": "7",
+      "titulo": "Reversi (Othello)",
+      "categoria": "Captura y Bloqueo",
+      "cantidad": 1,
+      "precio": 13990,
+      "precioTotal": 13900,
+      "cliente": "Jacqueline Delgado",
+      "fechaContabilizacion": "2026-07-04",
+      "tipoVenta": "preventa"
+    },
+    {
+      "id": "8",
+      "titulo": "Damas Chinas",
+      "categoria": "Captura y Bloqueo",
+      "cantidad": 3,
+      "precio": 5990,
+      "precioTotal": 17970,
+      "cliente": "Valentina Barrera",
+      "fechaContabilizacion": "2026-06-22",
+      "tipoVenta": "preventa"
+    },
+    {
+      "id": "9",
+      "titulo": "Backgammon Dactic",
+      "categoria": "Carreras y Azar",
+      "cantidad": 2,
+      "precio": 4600,
+      "precioTotal": 9200,
+      "cliente": "Carlos Bazaes",
+      "fechaContabilizacion": "2026-06-18",
+      "tipoVenta": "preventa"
+    },
+    {
+      "id": "10",
+      "titulo": "El juego de la Oca",
+      "categoria": "Captura y Bloqueo",
+      "cantidad": 1,
+      "precio": 3990,
+      "precioTotal": 3990,
+      "cliente": "Yhon Sanchez",
+      "fechaContabilizacion": "2026-07-01",
+      "tipoVenta": "preventa"
+    },
+    {
+      "id": "DLijbnq5DHI",
+      "titulo": "Juego de prueba",
+      "categoria": "Acción",
+      "cantidad": 1,
+      "precio": 100,
+      "precioTotal": 100,
+      "cliente": "Cliente de prueba",
+      "fechaContabilizacion": "2026-07-11",
+      "tipoVenta": "venta"
+    },
+    {
+      "titulo": "Juego test",
+      "categoria": "test",
+      "cantidad": 5,
+      "precio": 6000,
+      "cliente": "Andres Flores",
+      "fechaContabilizacion": "2026-07-13",
+      "tipoVenta": "preventa",
+      "precioTotal": 30000,
+      "id": "3UGpU4ZnCqI"
+    }
+  ],
+  "ranking": [
+    {
+      "id": "435341",
+      "nombre": "Ark Nova",
+      "anio": 2021,
+      "ranking": 1,
+      "categoria": "Estrategia / Gestión",
+      "descripcion": "Diseña y gestiona un zoológico moderno de base científica. Construyes recintos, alojas animales y apoyas proyectos de conservación global.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "224517",
+      "nombre": "Brass: Birmingham",
+      "anio": 2018,
+      "ranking": 2,
+      "categoria": "Económico / Estrategia",
+      "descripcion": "Un juego de estrategia económica ambientado en la Revolución Industrial. Compites por construir industrias, conectar redes de canales y vender carbón.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "174430",
+      "nombre": "Gloomhaven",
+      "anio": 2017,
+      "ranking": 3,
+      "categoria": "Cooperativo / Rol",
+      "descripcion": "Una enorme campaña cooperativa de combate táctico. Los jugadores asumen el rol de mercenarios errantes en un mundo de fantasía persistente y cambiante.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "167791",
+      "nombre": "Terraforming Mars",
+      "anio": 2016,
+      "ranking": 4,
+      "categoria": "Ciencia Ficción",
+      "descripcion": "Corporaciones compiten por transformar Marte en un planeta habitable. Utilizan tecnologías masivas para elevar la temperatura, el oxígeno y crear océanos.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "266192",
+      "nombre": "Wingspan",
+      "anio": 2019,
+      "ranking": 5,
+      "categoria": "Familiar / Cartas",
+      "descripcion": "Un juego relajante de gestión de cartas donde eres un entusiasta de las aves. Buscas descubrir y atraer las mejores especies de pájaros a tu reserva natural.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "342942",
+      "nombre": "Dune: Imperium",
+      "anio": 2020,
+      "ranking": 6,
+      "categoria": "Construcción de Mazos",
+      "descripcion": "Estrategia e intriga militar ambientada en el universo de Dune. Combina la mecánica de colocación de trabajadores con la construcción de mazos de cartas.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "162886",
+      "nombre": "Spirit Island",
+      "anio": 2017,
+      "ranking": 7,
+      "categoria": "Cooperativo / Estrategia",
+      "descripcion": "Juego cooperativo de alta complejidad donde los jugadores interpretan a espíritus de la naturaleza. Deben defender su isla de invasores colonizadores europeos.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "173346",
+      "nombre": "7 Wonders Duel",
+      "anio": 2015,
+      "ranking": 8,
+      "categoria": "Para 2 Jugadores",
+      "descripcion": "El aclamado juego de civilizaciones adaptado exclusivamente para dos jugadores. Desarrollas la ciencia, el ejército y estructuras comerciales para ganar.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "237182",
+      "nombre": "Root",
+      "anio": 2018,
+      "ranking": 9,
+      "categoria": "Guerra Asimétrica",
+      "descripcion": "Un juego de guerra forestal donde cada jugador controla una facción animal con reglas y objetivos de victoria completamente diferentes.",
+      "imagen": "https://geekdo-images.com"
+    },
+    {
+      "id": "68448",
+      "nombre": "7 Wonders",
+      "anio": 2010,
+      "ranking": 10,
+      "categoria": "Civilización / Draft",
+      "descripcion": "Lidera una de las siete grandes ciudades de la Antigüedad. Desarrolla tu producción comercial, avances científicos y tu fuerza militar a través de eras.",
+      "imagen": "https://geekdo-images.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,25 @@
+version: '3.9'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: entre-fichas
+
+    ports:
+      - '4200:80'
+
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    container_name: entre-fichas-api
+
+    ports:
+      - '3000:3000'

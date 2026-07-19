@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <h2 class="titulo-seccion mb-4">Pedidos Realizados</h2>
+  <a class="btn btn-success mb-3" routerLink="/pedidos/nuevo">Crear nuevo Pedido</a>
+
+  <div *ngIf="cargando()">Cargando Pedidos...</div>
+
+  <div *ngIf="!cargando()">
+    <div class="row">
+      <div class="col-md-6 col-lg-4 mb-4" *ngFor="let venta of pedidos()">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="card-title">
+              {{ venta.titulo }}
+            </h3>
+
+            <p class="card-text">
+              <strong>Cliente:</strong>
+
+              {{ venta.cliente }}
+            </p>
+
+            <p class="card-text">
+              <strong>Categoría:</strong>
+
+              {{ venta.categoria }}
+            </p>
+
+            <p class="card-text">
+              <strong>Fecha:</strong>
+
+              {{ venta.fechaContabilizacion }}
+            </p>
+
+            <p class="card-text">
+              <strong>Cantidad:</strong>
+
+              {{ venta.cantidad }}
+            </p>
+
+            <p class="card-text">
+              <strong>Total:</strong>
+
+              {{ venta.precioTotal | currency: 'CLP' : 'symbol' : '1.0-0' }}
+            </p>
+
+            <p class="card-text">
+              <strong>Tipo de Venta:</strong>
+
+              {{ venta.tipoVenta.toUpperCase() }}
+            </p>
+          </div>
+
+          <div class="card-footer text-end">
+            <button class="btn btn-warning btn-sm me-2" (click)="editarVenta(venta.id)">
+              Editar
+            </button>
+
+            <button class="btn btn-danger btn-sm" (click)="eliminarVenta(venta.id)">
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
